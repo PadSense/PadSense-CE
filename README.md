@@ -27,11 +27,11 @@ PadSense takes a different route: a **user-space USBIP server** that synthesizes
 
 - Windows 10 (1809+) or Windows 11, x64
 - Bluetooth adapter, DualSense paired over Bluetooth
-- Administrator rights (driver attach + device hiding)
+- Administrator rights to install (PadSense itself runs without them)
 
 The installer takes care of the rest: it installs [usbip-win2](https://github.com/vadimgrn/usbip-win2) and [HidHide](https://github.com/nefarius/HidHide), **upgrading them if the installed version is older than the bundled one**, plus the VC++ runtime. The uninstaller removes only what it installed.
 
-Quit PadSense before installing if a controller is attached — Windows cannot replace a driver while a device is using it, and an install that runs anyway can leave the previous driver in place while every version readout reports the new one.
+**Upgrading from 0.2.x:** the older usbip-win2 driver cannot be replaced while Windows is running, so the installer prepares the update and it completes the next time Windows restarts. PadSense keeps working on the old driver until then, and the tray's Drivers line says when a restart is pending. You can restart straight away from the installer's last page.
 
 ## Install
 
@@ -56,11 +56,11 @@ DualSense ──Bluetooth──▶ PadSense (user space)              Windows
 
 PadSense reads the pad's Bluetooth HID reports, translates the wire formats (input reports, Opus-coded audio in both directions, trigger/haptic feedback), and serves a byte-faithful USB DualSense — descriptors captured from real hardware — over the USBIP protocol to the local vhci driver. Clock-drift servos keep speaker and mic audio rate-matched to the pad's own crystal.
 
-## PadSense Pro
+## Kitsune Input
 
-CE is the free, single-controller pass-through edition. **PadSense Pro** (in development, planned for Steam) adds cross-controller mapping (e.g. use any pad as a virtual DualSense), remapping, macros, shift layers, turbo, and multi-controller setups.
+PadSense CE is free. [Kitsune Input](https://www.kitsuneinput.com) is the paid version, with more controllers, personas and remapping.
 
-If CE is useful to you, you can [support development on Ko-fi](https://ko-fi.com/up2urheadlights). ☕
+If PadSense is useful to you, you can [support development on Ko-fi](https://ko-fi.com/sundaymoments). ☕
 
 ## Notes and disclaimers
 
@@ -73,9 +73,15 @@ If CE is useful to you, you can [support development on Ko-fi](https://ko-fi.com
 |---|---|---|
 | [usbip-win2](https://github.com/vadimgrn/usbip-win2) | signed USBIP vhci driver | BSD-2-Clause |
 | [HidHide](https://github.com/nefarius/HidHide) | hides the physical pad | MIT |
-| [Opus](https://opus-codec.org) | speaker/mic codec | BSD-3-Clause |
-| [WDL](https://www.cockos.com/wdl/) | resampling | zlib-style |
+| [opus-pure](https://crates.io/crates/opus-pure) | speaker/mic codec (Opus) | BSD-3-Clause |
+| Bluedroid SBC codec | Bluetooth audio codec | Apache-2.0 |
+
+The installed `THIRD-PARTY-NOTICES.txt` lists every component, including the Rust crates PadSense is built from.
 
 ## License
 
 PadSense CE is **free to use, but not open source**. It is provided under a custom license — see [LICENSE.md](LICENSE.md). All rights reserved. The third-party components above remain under their own licenses.
+
+Copyright © 2026 Ninetail Development LLC
+
+PadSense is a trademark of Ninetail Development LLC
