@@ -82,6 +82,6 @@ The installed `THIRD-PARTY-NOTICES.txt` lists every component, including the Rus
 
 PadSense CE is **free to use, but not open source**. It is provided under a custom license — see [LICENSE.md](LICENSE.md). All rights reserved. The third-party components above remain under their own licenses.
 
-Copyright © 2026 [Ninetail Development LLC]https://ninetail.dev
+Copyright © 2026 [Ninetail Development LLC](https://ninetail.dev)
 
-PadSense is a trademark of [Ninetail Development LLC]https://ninetail.dev
+PadSense is a trademark of [Ninetail Development LLC](https://ninetail.dev)
